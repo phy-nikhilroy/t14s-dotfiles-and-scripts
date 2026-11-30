@@ -29,7 +29,6 @@ bspc rule -a Gcr-prompter state=floating
 bspc rule -a feh state=floating center=true rectangle=1792x1008+0+0
 
 # Autostart daemons
-pgrep -x picom >/dev/null || picom --backend glx --vsync -b &
 pgrep -x flameshot >/dev/null || flameshot &
 # no idle auto-lock: disable the X screensaver so xss-lock never fires on inactivity.
 # xss-lock still locks on lid close / suspend via logind.

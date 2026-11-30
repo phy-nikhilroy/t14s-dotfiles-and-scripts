@@ -5,7 +5,7 @@
 export GTK_USE_PORTAL=1
 systemctl --user import-environment DISPLAY XAUTHORITY
 
-picom --backend glx --vsync --daemon &
+picom --daemon &
 
 dunst &
 

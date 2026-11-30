@@ -30,7 +30,7 @@ link_item() {
 }
 
 echo "==> Setting up .config directory symlinks..."
-CONFIG_DIRS=("bspwm" "sxhkd" "polybar" "kitty" "alacritty" "nvim" "git")
+CONFIG_DIRS=("bspwm" "sxhkd" "polybar" "kitty" "alacritty" "nvim" "git" "picom")
 for dir in "${CONFIG_DIRS[@]}"; do
     if [ -d "$DOTFILES_DIR/$dir" ]; then
         link_item "$DOTFILES_DIR/$dir" "$HOME/.config/$dir"

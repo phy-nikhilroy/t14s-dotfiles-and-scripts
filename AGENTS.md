@@ -7,6 +7,7 @@ This repository contains the system dotfiles and desktop configurations for an A
 - `bspwm/`: Window manager configuration (`bspwmrc`).
 - `sxhkd/`: Keybinding definitions (`sxhkdrc`).
 - `polybar/`: Status bar configuration (`config.ini`) and startup script (`launch.sh`).
+- `picom/`: Compositor configuration (`picom.conf`): focused window opacity 1.0 with shadow, unfocused 0.75 and dimmed 0.25, no fading. Started once from `home/.xinitrc`; restart with `pkill -x picom; picom --daemon`.
 - `alacritty/`: Terminal configuration (`alacritty.toml`).
 - `kitty/`: Terminal configuration (`kitty.conf`).
 - `nvim/`: Neovim setup (`init.lua`, `lua/config/`, `lua/plugins/`).
