@@ -11,9 +11,9 @@ else
     bspc monitor eDP-1 -d 1 2 3 4 5 6 7 8 9 10
 fi
 
-bspc config border_width 3
-bspc config focused_border_color "#89b4fa"
-bspc config normal_border_color "#6c7086"
+bspc config border_width 4
+bspc config focused_border_color "#fab387"
+bspc config normal_border_color "#313244"
 bspc config active_border_color "#6c7086"
 bspc config window_gap 2
 bspc config split_ratio 0.5
@@ -38,8 +38,5 @@ xset -dpms
 pgrep -x xss-lock >/dev/null || xss-lock -- i3lock -c 000000 &
 
 ~/.config/polybar/launch.sh &
-
-# image viewer (feh) opens floating, centered, ~70% of a 2560x1440 monitor
-bspc rule -a feh state=floating center=true rectangle=1792x1008+0+0
 
 [ -f ~/.fehbg ] && ~/.fehbg &
