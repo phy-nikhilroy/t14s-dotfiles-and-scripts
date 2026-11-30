@@ -101,6 +101,14 @@ This repository defines unified guidelines for AI coding assistants to maintain 
 
 - `ai/system-profile.md`: Host environment specification, hardware profile, package management constraints, dotfiles rules, and git standards. Symlinked to `~/.claude/CLAUDE.md` and `~/.gemini/config/AGENTS.md`.
 - `ai/review-docs.md`: Guidelines and structure for review documents, built from the first step of the work and kept in the untracked `.review-logs/`.
+- `ai/hooks/review_hooks.py`: Claude Code hooks (Python standard library only) that enforce the review rule. `session-start` reports reviews still marked `Status: in progress`; `stop` asks Claude to update the review when a turn changed project files without touching `.review-logs/`. Register them in `~/.claude/settings.json` (not tracked here):
+
+  ```json
+  "hooks": {
+    "SessionStart": [{"hooks": [{"type": "command", "command": "python3 -I ~/dotfiles/ai/hooks/review_hooks.py session-start", "timeout": 10}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 -I ~/dotfiles/ai/hooks/review_hooks.py stop", "timeout": 10}]}]
+  }
+  ```
 - `AGENTS.md`: Repository-specific context, testing rules, and architecture notes (symlinked to `CLAUDE.md`).
 
 ## Git Quality Enforcement
@@ -148,6 +156,8 @@ dotfiles/
 ├── README.md            # Repository documentation
 ├── setup-symlinks.sh    # Idempotent symlink manager with automated backups
 ├── ai/
+│   ├── hooks/
+│   │   └── review_hooks.py # Claude Code hooks enforcing incremental reviews
 │   ├── review-docs.md   # Guidelines for review documents
 │   └── system-profile.md# Unified system profile for Claude Code and Antigravity
 ├── alacritty/           # Alacritty terminal configuration

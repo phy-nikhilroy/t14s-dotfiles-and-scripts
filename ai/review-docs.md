@@ -73,6 +73,13 @@ context must leave behind a review that a reader can use as it stands.
 7. The review and the notes survive crashes and context loss; after a crash or freeze they may be
    the only record of the work. Treat keeping them current as part of the work, not as overhead.
 
+**Enforcement in Claude Code.** Two hooks in `~/dotfiles/ai/hooks/review_hooks.py` back this rule up.
+At session start, any review in a `.review-logs/` between the working directory and the home
+directory still marked `Status: in progress` is reported; continue it if the request continues that
+work. At the end of a turn that changed project files without touching `.review-logs/`, the stop hook
+asks for the review to be updated before stopping; answer by updating it, or by saying in one line
+why no review is needed. Agents without hooks (Antigravity) follow the rule unaided.
+
 ## 4. Gathering sources before writing
 
 Use, in this order of trust:
