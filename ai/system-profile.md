@@ -23,6 +23,7 @@
   - `~/.config/bspwm` -> `~/dotfiles/bspwm`
   - `~/.config/sxhkd` -> `~/dotfiles/sxhkd`
   - `~/.config/polybar` -> `~/dotfiles/polybar`
+  - `~/.config/picom` -> `~/dotfiles/picom`
   - `~/.config/kitty` -> `~/dotfiles/kitty`
   - `~/.config/alacritty` -> `~/dotfiles/alacritty`
   - `~/.config/nvim` -> `~/dotfiles/nvim`

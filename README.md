@@ -9,6 +9,7 @@ Personal dotfiles, window manager configuration, and system automation scripts f
 | [bspwm](https://github.com/baskerville/bspwm) | Tiling window manager | Custom floating rules for utility dialogs and feh, picom compositor integration |
 | [sxhkd](https://github.com/baskerville/sxhkd) | Hotkey daemon | Node state query toggles, desktop switching, wallpaper rotation, shortcuts popup |
 | [polybar](https://github.com/polybar/polybar) | Status bar | Configured for ThinkPad `AC` power adapter and PipeWire/WirePlumber audio |
+| [picom](https://github.com/yshui/picom) | Compositor | Focused window opaque with a shadow; unfocused windows at 0.75 opacity and dimmed; no fading |
 | [alacritty](https://github.com/alacritty/alacritty) | Terminal emulator | Primary GPU-accelerated terminal |
 | [kitty](https://sw.kovidgoyal.net/kitty/) | Terminal emulator | Secondary terminal with ligatures and kitty graphics protocol support |
 | [neovim](https://neovim.io) | Editor | Managed via lazy.nvim, snacks.nvim, conform.nvim, Mason with mason-tool-installer, LSP |
@@ -24,7 +25,7 @@ Run `setup-symlinks.sh` (or `scripts/setup`) to configure symlinks idempotently:
 ```
 
 The script manages:
-- Desktop configuration directories linked into `~/.config/` (`bspwm`, `sxhkd`, `polybar`, `kitty`, `alacritty`, `nvim`, `git`).
+- Desktop configuration directories linked into `~/.config/` (`bspwm`, `sxhkd`, `polybar`, `picom`, `kitty`, `alacritty`, `nvim`, `git`).
 - Shell and environment files linked into `~/` (`.bashrc`, `.bash_profile`, `.xinitrc`, `.Xresources`, `.gitconfig`).
 - System and utility scripts linked into `~/.local/bin/`.
 - Global AI profiles linking `ai/system-profile.md` to `~/.claude/CLAUDE.md` and `~/.gemini/config/AGENTS.md`.
@@ -52,6 +53,7 @@ ln -s ~/dotfiles/kitty       ~/.config/kitty
 ln -s ~/dotfiles/bspwm       ~/.config/bspwm
 ln -s ~/dotfiles/sxhkd       ~/.config/sxhkd
 ln -s ~/dotfiles/polybar     ~/.config/polybar
+ln -s ~/dotfiles/picom       ~/.config/picom
 ln -s ~/dotfiles/nvim        ~/.config/nvim
 ln -s ~/dotfiles/git         ~/.config/git
 ```
@@ -175,6 +177,7 @@ dotfiles/
 │   └── pre-commit       # Quality hook validating scripts and configs
 ├── kitty/               # Kitty terminal configuration
 ├── nvim/                # Neovim configuration (lazy.nvim, LSP, Mason, conform)
+├── picom/               # picom compositor configuration (focus opacity, dim, shadow)
 ├── polybar/             # Polybar configuration and launch script
 ├── scripts/             # System utilities (symlinked to ~/.local/bin/)
 │   ├── agyusage         # Antigravity CLI usage monitor
